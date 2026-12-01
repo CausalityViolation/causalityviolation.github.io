@@ -80,3 +80,35 @@ section h2.sec{font-size:30px;margin:10px 0 16px}
 /* the studio name is long: on phones the menu goes on its own line under it */
 .brand{white-space:nowrap}
 @media (max-width:640px){.top{flex-wrap:wrap;row-gap:10px}.top nav{width:100%;display:flex;flex-wrap:wrap;gap:4px 18px}.top nav a{margin-left:0}}
+
+/* screenshot viewer (assets/lightbox.js) */
+html.lb-open{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:76px 12px 16px;background:rgba(27,22,40,.96);overscroll-behavior:contain}
+.lb[hidden]{display:none}
+.lb-fig{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%;margin:0}
+.lb-fig img{display:block;width:auto;max-width:92vw;height:min(calc(100vh - 220px),1400px);height:min(calc(100dvh - 220px),1400px);aspect-ratio:9/16;object-fit:contain;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.45);background:#fff}
+.lb-fig figcaption{max-width:min(92vw,30em);font-size:15px;line-height:1.4;text-align:center;color:#F3EEF6}
+.lb-nav{display:flex;align-items:center;gap:16px}
+.lb-count{min-width:5em;margin:0;text-align:center;font-weight:700;color:#F3EEF6}
+.lb button{display:grid;place-items:center;width:52px;height:52px;padding:0 0 3px;font:30px/1 system-ui,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+.lb button:hover{background:var(--accent)}
+.lb-x{position:absolute;top:14px;right:14px}
+@media (min-width:700px) and (min-height:521px){
+  .lb{padding:12px}
+  .lb-fig img{height:min(calc(100vh - 100px),1400px);height:min(calc(100dvh - 100px),1400px)}
+  .lb-nav{display:contents}
+  .lb-prev,.lb-next{position:absolute;top:50%;margin-top:-26px}
+  .lb-prev{left:24px}.lb-next{right:24px}
+  .lb-count{position:absolute;top:28px;left:24px;min-width:0}
+}
+@media (max-height:520px){
+  .lb{padding:8px}
+  .lb-fig img{height:calc(100vh - 24px);height:calc(100dvh - 24px)}
+  .lb-fig figcaption,.lb-count{display:none}
+  .lb-nav{display:contents}
+  .lb-prev,.lb-next{position:absolute;top:50%;margin-top:-26px}
+  .lb-prev{left:10px}.lb-next{right:10px}
+}
+/* a section with one card (Apps) keeps the cards the same size as the two-card Games row */
+.games.single{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:621px){.games.single{grid-template-columns:1fr}}
