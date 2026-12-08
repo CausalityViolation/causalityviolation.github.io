@@ -2,6 +2,10 @@
 
 The Kawarimi Interactive studio site has moved to https://kawarimi-interactive.github.io/ (repo kawarimi-interactive/kawarimi-interactive.github.io).
 
-- The HTML pages here redirect to the same path on the new site, so old links keep working. The two privacy policies (sprigling/privacy/ and bakery-bounce/privacy.html) are full copies instead, with a canonical link to the new site, until every app and store listing points to the new URLs.
-- `app-ads.txt` stays here at the root as well, for apps whose Google Play developer website still points here.
-- Separate project sites under this account keep working as before: /FarmCap/, /FarmCapPrivacy/, /StarfurrowPrivacy/.
+Everything here only redirects old links to the same path on the new site, keeping any ?query and #anchor (for example the #delete-data links in Play Console). Nothing here needs editing again.
+
+- Studio, Sprigling, Starfurrow and Bakery Bounce pages and privacy policies
+- FarmCap/, FarmCapPrivacy/, FarmCapTerms/, StarfurrowPrivacy/: these used to be separate repos; once those are deleted, these folders answer the same addresses
+- `app-ads.txt` stays at the root for ad crawlers that still read the old address
+
+This repo can be archived (read-only). Deleting it later makes the old links show GitHub's 404 page.
